@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>동영상 강의 시스템</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f5f6f8;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>동영상 강의 시스템</h1>
+    <p>Docker 및 Nginx 연결 테스트</p>
+
+    <button onclick="checkServer()">
+        서버 연결 확인
+    </button>
+
+    <p id="result"></p>
+
+    <script>
+        async function checkServer() {
+            const result = document.getElementById("result");
+
+            try {
+                const response = await fetch("/api/health", {
+                    credentials: "include"
+                });
+
+                if (!response.ok) {
+                    throw new Error("서버 응답 오류");
+                }
+
+                const data = await response.json();
+
+                result.textContent = data.ok
+                    ? "서버 연결 성공"
+                    : "서버 연결 실패";
+
+            } catch (error) {
+                result.textContent = "서버 연결 실패";
+            }
+        }
+    </script>
+</body>
+</html>
