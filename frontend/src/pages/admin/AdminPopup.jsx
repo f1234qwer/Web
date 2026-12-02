@@ -112,11 +112,13 @@ export default function AdminPopup() {
     return (
         <main className="admin-page">
             <Link to="/admin" className="admin-back-link">
-    <span className="admin-back-icon" aria-hidden="true" />
-    관리자 메인으로
-</Link>
+                <span className="admin-back-icon" aria-hidden="true" />
+                관리자 메인으로
+            </Link>
 
-            <h1>팝업 관리</h1>
+            <header className="admin-heading">
+                <h1>팝업 관리</h1>
+            </header>
 
             <section className="admin-card">
                 <h2>현재 활성 팝업</h2>
@@ -149,6 +151,7 @@ export default function AdminPopup() {
                 <h2>팝업 등록 및 교체</h2>
 
                 <input
+                    aria-label="팝업 이미지"
                     type="file"
                     accept=".png,.jpg,.jpeg"
                     onChange={e => setFile(e.target.files[0])}
@@ -162,7 +165,7 @@ export default function AdminPopup() {
                 </button>
             </form>
 
-            <p role="status">{message}</p>
+            <p className="admin-status" role="status">{message}</p>
         </main>
     );
 }

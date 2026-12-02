@@ -180,16 +180,18 @@ export default function AdminCourseDetail() {
 
     return (
         <main className="admin-page">
-           <Link to="/admin" className="admin-back-link">
-    <span className="admin-back-icon" aria-hidden="true" />
-    강좌 목록
-</Link>
+           <Link to="/admin/courses" className="admin-back-link">
+                <span className="admin-back-icon" aria-hidden="true" />
+                강좌 목록
+            </Link>
 
-            <h1>{course.title}</h1>
-            <p>{course.instructorName}</p>
-            <p>{course.description}</p>
+            <header className="admin-heading">
+                <h1>{course.title}</h1>
+                <p>{course.instructorName}</p>
+                <p>{course.description}</p>
+            </header>
 
-            <p role="status">{message}</p>
+            <p className="admin-status" role="status">{message}</p>
 
             <form
                 className="admin-card admin-form"
@@ -197,15 +199,19 @@ export default function AdminCourseDetail() {
             >
                 <h2>섹션 등록</h2>
 
-                <label>섹션명</label>
-                <input
+                <label className="admin-field">
+                    <span>섹션명</span>
+                    <input
+                    placeholder="섹션명을 입력해주세요."
                     value={sectionTitle}
                     onChange={e => setSectionTitle(e.target.value)}
                     required
                 />
+                </label>
 
-                <label>표시 순서</label>
-                <input
+                <label className="admin-field">
+                    <span>표시 순서</span>
+                    <input
                     type="number"
                     min="1"
                     step="1"
@@ -213,6 +219,7 @@ export default function AdminCourseDetail() {
                     onChange={e => setSectionOrder(e.target.value)}
                     required
                 />
+                </label>
 
                 <button disabled={busy}>
                     섹션 등록
@@ -225,8 +232,9 @@ export default function AdminCourseDetail() {
             >
                 <h2>영상 및 자료 등록</h2>
 
-                <label>섹션 선택</label>
-                <select
+                <label className="admin-field">
+                    <span>섹션 선택</span>
+                    <select
                     value={sectionId}
                     onChange={e => setSectionId(e.target.value)}
                     required
@@ -242,16 +250,21 @@ export default function AdminCourseDetail() {
                         </option>
                     ))}
                 </select>
+                </label>
 
-                <label>학습 항목명</label>
-                <input
+                <label className="admin-field">
+                    <span>학습 항목명</span>
+                    <input
+                    placeholder="학습 항목명을 입력해주세요."
                     value={lessonTitle}
                     onChange={e => setLessonTitle(e.target.value)}
                     required
                 />
+                </label>
 
-                <label>항목 유형</label>
-                <select
+                <label className="admin-field">
+                    <span>항목 유형</span>
+                    <select
                     value={type}
                     onChange={e => {
                         setType(e.target.value);
@@ -261,9 +274,11 @@ export default function AdminCourseDetail() {
                     <option value="video">영상</option>
                     <option value="file">자료</option>
                 </select>
+                </label>
 
-                <label>표시 순서</label>
-                <input
+                <label className="admin-field">
+                    <span>표시 순서</span>
+                    <input
                     type="number"
                     min="1"
                     step="1"
@@ -271,14 +286,13 @@ export default function AdminCourseDetail() {
                     onChange={e => setLessonOrder(e.target.value)}
                     required
                 />
-
-                <label>
-                    {type === "video"
-                        ? "MP4 영상 (최대 300MiB)"
-                        : "ZIP 자료 (최대 30MiB)"}
                 </label>
 
-                <input
+                <label className="admin-field">
+                    <span>{type === "video"
+                        ? "MP4 영상 (최대 300MiB)"
+                        : "ZIP 자료 (최대 30MiB)"}</span>
+                    <input
                     key={type}
                     name="file"
                     type="file"
@@ -286,6 +300,7 @@ export default function AdminCourseDetail() {
                     onChange={e => setFile(e.target.files[0])}
                     required
                 />
+                </label>
 
                 <button disabled={busy}>
                     {busy ? "처리 중..." : "학습 항목 등록"}

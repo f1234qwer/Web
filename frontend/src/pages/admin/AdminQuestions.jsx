@@ -153,16 +153,18 @@ export default function AdminQuestions() {
     return (
         <main className="admin-page">
             <Link to="/admin" className="admin-back-link">
-    <span className="admin-back-icon" aria-hidden="true" />
-    관리자 메인으로
-</Link>
+                <span className="admin-back-icon" aria-hidden="true" />
+                관리자 메인으로
+            </Link>
 
-            <h1>질문 관리</h1>
+            <header className="admin-heading">
+                <h1>질문 관리</h1>
+            </header>
 
             <section className="admin-card admin-form">
-                <label>강좌 선택</label>
-
-                <select
+                <label className="admin-field">
+                    <span>강좌 선택</span>
+                    <select
                     value={courseId}
                     onChange={e => setCourseId(e.target.value)}
                 >
@@ -177,6 +179,7 @@ export default function AdminQuestions() {
                         </option>
                     ))}
                 </select>
+                </label>
 
                 <div className="admin-actions">
                     <button
@@ -200,9 +203,9 @@ export default function AdminQuestions() {
                     </button>
                 </div>
 
-                <label>영상 선택</label>
-
-                <select
+                <label className="admin-field">
+                    <span>영상 선택</span>
+                    <select
                     value={lessonId}
                     onChange={e => {
                         setPage(1);
@@ -220,9 +223,10 @@ export default function AdminQuestions() {
                         </option>
                     ))}
                 </select>
+                </label>
             </section>
 
-            <p role="status">{message}</p>
+            <p className="admin-status" role="status">{message}</p>
 
             {questions.map(question => (
                 <section
@@ -232,13 +236,14 @@ export default function AdminQuestions() {
                     <h3>{question.userName}</h3>
                     <p>{question.content}</p>
 
-                    <small>
+                    <small className={question.answer ? "admin-badge is-answered" : "admin-badge"}>
                         {question.answer
                             ? "답변 완료"
                             : "미답변"}
                     </small>
 
                     <textarea
+                        aria-label="답변"
                         maxLength={2000}
                         placeholder="답변을 입력해주세요."
                         value={answers[question.id] || ""}

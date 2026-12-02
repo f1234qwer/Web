@@ -78,11 +78,13 @@ export default function AdminCourses() {
     return (
         <main className="admin-page">
             <Link to="/admin" className="admin-back-link">
-    <span className="admin-back-icon" aria-hidden="true" />
-    관리자 메인으로
-</Link>
+                <span className="admin-back-icon" aria-hidden="true" />
+                관리자 메인으로
+            </Link>
 
-            <h1>강좌 관리</h1>
+            <header className="admin-heading">
+                <h1>강좌 관리</h1>
+            </header>
 
             <form
                 className="admin-card admin-form"
@@ -90,35 +92,45 @@ export default function AdminCourses() {
             >
                 <h2>새 강좌 등록</h2>
 
-                <label>강좌명</label>
-                <input
+                <label className="admin-field">
+                    <span>강좌명</span>
+                    <input
+                    placeholder="강좌명을 입력해주세요."
                     value={title}
                     onChange={e => setTitle(e.target.value)}
                     required
                 />
+                </label>
 
-                <label>강사명</label>
-                <input
+                <label className="admin-field">
+                    <span>강사명</span>
+                    <input
+                    placeholder="강사명을 입력해주세요."
                     value={instructorName}
                     onChange={e => setInstructorName(e.target.value)}
                     required
                 />
+                </label>
 
-                <label>강좌 설명</label>
-                <textarea
+                <label className="admin-field">
+                    <span>강좌 설명</span>
+                    <textarea
+                    placeholder="강좌에 대한 설명을 입력해주세요."
                     value={description}
                     onChange={e => setDescription(e.target.value)}
                     required
                 />
+                </label>
 
                 <button type="submit">강좌 등록</button>
             </form>
 
-            <p role="status">{message}</p>
+            <p className="admin-status" role="status">{message}</p>
 
             <section className="admin-card">
                 <h2>등록된 강좌</h2>
 
+                <div className="admin-table-scroll">
                 <table className="admin-table">
                     <thead>
                         <tr>
@@ -148,6 +160,7 @@ export default function AdminCourses() {
                         ))}
                     </tbody>
                 </table>
+                </div>
 
                 {courses.length === 0 && (
                     <p>등록된 강좌가 없습니다.</p>
