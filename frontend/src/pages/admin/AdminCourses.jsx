@@ -77,7 +77,10 @@ export default function AdminCourses() {
 
     return (
         <main className="admin-page">
-            <Link to="/admin">← 관리자 메인</Link>
+            <Link to="/admin" className="admin-back-link">
+    <span className="admin-back-icon" aria-hidden="true" />
+    관리자 메인으로
+</Link>
 
             <h1>강좌 관리</h1>
 

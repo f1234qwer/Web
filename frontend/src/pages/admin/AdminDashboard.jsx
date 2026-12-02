@@ -16,8 +16,8 @@ export default function AdminDashboard() {
                     <h2>강좌 관리</h2>
                     <p>강좌와 섹션을 등록합니다.</p>
                     <Link to="/admin/courses">
-                        관리하기
-                    </Link>
+    관리하기
+</Link>
                 </section>
 
                 <section className="admin-card">

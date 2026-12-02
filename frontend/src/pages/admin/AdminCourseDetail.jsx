@@ -180,7 +180,10 @@ export default function AdminCourseDetail() {
 
     return (
         <main className="admin-page">
-            <Link to="/admin/courses">← 강좌 목록</Link>
+           <Link to="/admin" className="admin-back-link">
+    <span className="admin-back-icon" aria-hidden="true" />
+    강좌 목록
+</Link>
 
             <h1>{course.title}</h1>
             <p>{course.instructorName}</p>

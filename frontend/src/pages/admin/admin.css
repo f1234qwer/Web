@@ -203,3 +203,64 @@
         align-items: flex-start;
     }
 }
+
+/* 관리자 브랜드 컬러 */
+.admin-page {
+    --admin-primary: #4338CA;
+    --admin-primary-hover: #3730A3;
+    --admin-primary-light: #EEEDFC;
+}
+
+/* 버튼 */
+.admin-page button {
+    background-color: var(--admin-primary);
+    color: #FFFFFF;
+}
+
+.admin-page button:hover:not(:disabled) {
+    background-color: var(--admin-primary-hover);
+}
+
+/* 비활성화 버튼 */
+.admin-page button:disabled {
+    background-color: #D8D5F5;
+    color: #7773AA;
+    cursor: not-allowed;
+}
+
+/* 관리자 메인, 상세 관리 등 링크 */
+.admin-page a {
+    color: var(--admin-primary);
+}
+
+.admin-page a:hover {
+    color: var(--admin-primary-hover);
+}
+
+/* 입력창 포커스 */
+.admin-page input:focus,
+.admin-page textarea:focus,
+.admin-page select:focus {
+    border-color: var(--admin-primary);
+    outline-color: var(--admin-primary);
+}
+
+/* 뒤로 가기 링크 */
+.admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--admin-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* 뒤로 가기 꺾쇠 */
+.admin-back-icon {
+    width: 8px;
+    height: 8px;
+    border-left: 1.8px solid currentColor;
+    border-bottom: 1.8px solid currentColor;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
